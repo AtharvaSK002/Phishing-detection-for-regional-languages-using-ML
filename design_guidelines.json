@@ -1,0 +1,96 @@
+{
+  "theme": "Dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) + Terminal/Retro-Futurism variant",
+  "domain_context": "Cybersecurity & ML App",
+  "colors": {
+    "background": {
+      "base": "#050505",
+      "surface": "#111111",
+      "surface_hover": "#1a1a1a"
+    },
+    "border": {
+      "default": "#262626",
+      "focus": "#ff5500",
+      "light": "#ffffff1a"
+    },
+    "brand": {
+      "primary": "#ff5500",
+      "primary_hover": "#e64d00",
+      "glow": "rgba(255, 85, 0, 0.4)"
+    },
+    "feedback": {
+      "safe": "#33ff88",
+      "phishing": "#ff3b30",
+      "warning": "#ffaa00"
+    },
+    "text": {
+      "primary": "#ffffff",
+      "secondary": "#a1a1aa",
+      "muted": "#71717a",
+      "inverse": "#050505"
+    }
+  },
+  "typography": {
+    "font_families": {
+      "headings": "Chivo, sans-serif",
+      "body": "JetBrains Mono, monospace"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-semibold",
+      "body": "text-base leading-relaxed",
+      "small_label": "text-xs font-bold uppercase tracking-[0.2em] text-zinc-400"
+    }
+  },
+  "layout_and_spacing": {
+    "strategy": "The 'Control Room' Grid & Bento Layouts",
+    "dashboard_grid": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "landing_grid": "grid-cols-1 md:grid-cols-12 gap-8",
+    "container_padding": "p-6 md:p-8",
+    "border_radius": "rounded-none md:rounded-sm (Max 4px radius to keep the sharp technical feel)"
+  },
+  "surface_strategies": {
+    "cards": "Flat solid background (#111111), 1px subtle border (#262626). On hover: border-orange-500/50, subtle glow.",
+    "header": "Crystal glassmorphism: bg-black/60 backdrop-blur-xl border-b border-white/10.",
+    "inputs": "Terminal style. bg-black border-zinc-800 text-white focus:border-orange-500 focus:ring-1 focus:ring-orange-500 rounded-sm.",
+    "buttons": "Primary: bg-orange-500 text-black font-bold hover:bg-orange-600. Secondary: bg-transparent border border-zinc-700 text-white hover:border-orange-500 hover:text-orange-500."
+  },
+  "components_instructions": {
+    "hero_section": "Deep black background with a heavy gradient overlay (bg-black/60) over the abstract network image. Large Chivo H1, left-aligned. Terminal typing effect for the subtitle.",
+    "sms_input_box": "Should feel like a security scanner. Monospace font for the input text area. A prominent 'Analyze' button.",
+    "prediction_result": "Visual tension. If phishing -> vibrant red/orange border and glowing text. If safe -> muted green. Use simple progress bars for TF-IDF confidence scores.",
+    "history_table": "Shadcn Table, very dense (py-2), monospaced dates, high-contrast badges for Phishing vs Safe.",
+    "icons": "Use Phosphor Icons (Regular or Duotone). E.g., ShieldCheck, ShieldWarning, ChartBar, TerminalWindow.",
+    "charts": "Use Recharts or Shadcn charts. Bar charts or area charts for statistics, strictly using the primary (orange) and safe (green) colors on a black grid."
+  },
+  "motion_and_interactions": {
+    "hover_states": "All interactive elements MUST explicitly set text color on hover and increase border contrast.",
+    "transitions": "transition-all duration-200 ease-out. No 'transition: all' globally.",
+    "loaders": "Use a subtle glowing line (Tracing Beam) or a spinning terminal slash ( / - \\ | ) instead of generic spinners."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://images.pexels.com/photos/10325707/pexels-photo-10325707.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Vibrant orange lines and dots forming an abstract network on a dark background. Perfect for the hero section."
+      },
+      {
+        "category": "feature_background",
+        "url": "https://images.unsplash.com/photo-1771873680097-7506773a2b02?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHRlY2glMjBvcmFuZ2UlMjBkYXJrfGVufDB8fHx8MTc3Njk1Njg5M3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract grid pattern with glowing lights. Good for the AI Statistics section or Dashboard background."
+      },
+      {
+        "category": "security_visual",
+        "url": "https://images.unsplash.com/photo-1709417905029-d46be72e5115?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwyfHxjeWJlciUyMHNlY3VyaXR5JTIwbG9jayUyMGRhcmt8ZW58MHx8fHwxNzc2OTU2ODcwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Close up of a combination lock on a black surface. Can be used in the About/Security feature card."
+      }
+    ]
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure text over orange backgrounds is black. Ensure text over black backgrounds is white or bright gray.",
+    "test_ids": "Every interactive element MUST have a `data-testid` attribute (e.g., `data-testid='analyze-sms-button'`).",
+    "focus": "focus:ring-2 focus:ring-orange-500 focus:outline-none is required on all inputs and buttons."
+  }
+}

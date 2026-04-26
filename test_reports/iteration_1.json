@@ -1,0 +1,49 @@
+{
+  "summary": "End-to-end testing of AI SMS Phishing Detection app. All 18 backend pytest tests pass (auth, predict, history, profile, stats, model-metrics). Frontend UI flows verified: landing, signup, login, dashboard (phishing + legitimate prediction), history, profile (charts), and logout all working. Only minor non-blocking issues found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/profile & /api/auth/me", "issue": "Response includes MongoDB '_id' as stringified ObjectId (not breaking JSON, but inconsistent - /api/history already excludes _id). Consider excluding _id or exposing it as 'id' for consistency."},
+      {"endpoint": "CORS config", "issue": "backend/.env FRONTEND_URL=http://localhost:3000; FastAPI CORS allow_origins uses this single origin with allow_credentials=True. Ingress currently adds wildcard CORS so browser works, but if ingress behavior changes, cookie-based auth from the public URL will break. Recommend setting FRONTEND_URL to the public frontend URL."},
+      {"endpoint": "/api/auth/login", "issue": "No brute-force / account-lockout protection (spec mentions lockout after 5 fails). No rate limiting present."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SignupPage", "issue": "React warning: 'Cannot update a component (BrowserRouter) while rendering a different component (SignupPage)'. Likely navigate() called during render instead of inside useEffect or submit handler.", "selector": "SignupPage", "priority": "LOW"},
+      {"component": "ProfilePage charts", "issue": "Recharts warning 'width(-1) height(-1)' printed 4x on profile page - ResponsiveContainer parent has no explicit height in some branch. Charts still render correctly.", "selector": "ResponsiveContainer on /profile", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Browser tab title", "issues": ["Document title is 'Emergent | Fullstack App' - should be branded (e.g., 'SMS Guard') via public/index.html"]},
+      {"screen": "Landing hero", "issues": ["Hero paragraph 'Detect phishing in English messages|' shows a trailing pipe/cursor character (looks like typewriter effect without graceful termination). Verify intended animation."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix SignupPage React 'setState during render' warning by moving navigate() out of render.",
+    "Set ProfilePage chart parent containers to have explicit height to silence Recharts -1 warnings.",
+    "Update backend/.env FRONTEND_URL to public frontend URL for correct CORS when ingress stops injecting wildcard.",
+    "Update public/index.html <title> to brand name (SMS Guard) instead of default Emergent title.",
+    "Consider excluding '_id' from /api/profile and /api/auth/me responses (minor, not blocking)."
+  ],
+  "critical_code_review_comments": [
+    "server.py get_current_user returns user dict with '_id' as stringified ObjectId, leaking MongoDB internals. Prefer returning a clean 'id' field.",
+    "FRONTEND_URL in .env is hardcoded to localhost:3000. With allow_credentials=True, any real browser relying on cookies from preview URL would be CORS-blocked in the absence of ingress wildcard.",
+    "No rate limiting / lockout on /api/auth/login endpoint despite playbook guidance of lockout after 5 fails.",
+    "Startup writes /app/memory/test_credentials.md every server start, overwriting any manual edits. Consider writing only if file missing.",
+    "ML model probabilities returned as percentages (0-100) without documentation; frontend displays as '60.1%' correctly but API consumers may assume 0-1.",
+    "Files size OK; DRY OK; async/await usage correct throughout."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100% (18/18)", "frontend": "100% (all flows working)"},
+  "test_credentials": "Admin: admin@example.com / admin123 (verified working). Test users created dynamically with uuid-based emails.",
+  "seed_data_creation": "Each test run creates fresh users via /api/auth/register with unique uuid-based emails. Phishing and legitimate scans inserted to scan_history for the test user during testing.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest file at /app/backend/tests/backend_test.py covers health, auth (register/login/me/logout/validation), predict (phishing/legit/empty/unauthenticated), history, profile, stats, model-metrics. Probabilities returned as 0-100 percentages, not 0-1. All flows use REACT_APP_BACKEND_URL. Minor warnings (React setState-in-render in SignupPage, Recharts width -1 on profile) do NOT block functionality.",
+  "rca of the issue": "N/A - no blocking issues found. All core features work as intended."
+}
